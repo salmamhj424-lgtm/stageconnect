@@ -110,3 +110,6 @@ Les workflows sont exportés au format `.json` dans le dossier `workflows/`.
 - Une branche par tâche (`feature/...`).
 - Chaque membre envoie son travail par **Pull Request**.
 - Le chef d'équipe relit et fusionne les Pull Requests dans `main`.
+## Conception : BPMN WF1 (Matching IA des CV)
+
+![BPMN WF1 - Matching IA](BPMN_WF1_Matching_IA.png)
