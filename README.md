@@ -55,10 +55,10 @@ StageConnect met en relation les étudiants avec les entreprises partenaires qui
 
 | Module | Rôle |
 |---|---|
-| **StageConnect - Entreprises partenaires** (`stage_entreprise`) | Fiche des entreprises partenaires et espace entreprise pour publier leurs offres de stage. |
+| **StageConnect - Entreprises partenaires** (`stage_entreprise`) | Fiche des entreprises partenaires (secteur, ville, contact, responsable des stages, capacité d'accueil), liée au CRM et à leurs offres de stage. |
 | **StageConnect - Conventions de stage** (`stage_convention`) | Création et suivi des conventions de stage (étudiant, entreprise, dates, état). |
 | **StageConnect - Matching IA des candidatures** (`stage_matching`) | Envoie le CV à n8n, reçoit le score IA, classe la candidature (Très compatible / À étudier / Non retenu), change l'étape et envoie l'e-mail au candidat. |
-| **StageConnect - Portail web des stages** (`stage_portail`) | Pages publiques `/stages` et `/entreprises`, candidature en ligne et bulle « Assistant » (chatbot). |
+| **StageConnect - Portail web des stages** (`stage_portail`) | Pages publiques `/stages` et `/entreprises`, candidature en ligne, espace entreprise (`/mon-espace`) et bulle « Assistant » (chatbot). |
 
 ## Workflows n8n
 
@@ -94,7 +94,7 @@ Les workflows sont exportés au format `.json` dans le dossier `workflows/`.
 
 1. **Base Odoo** : sur http://localhost:8069/web/database/manager, créer la base `stageconnect` (langue Français, sans données de démonstration).
 2. **Modules** : Applications > « Mettre à jour la liste des applications », puis installer dans l'ordre : Entreprises partenaires, Conventions de stage, Matching IA des candidatures, Portail web des stages.
-3. **Serveur e-mail de test** : Paramètres > Technique > Serveurs de courrier sortant > Nouveau. Hôte `mailpit`, port `1025`, chiffrement « Aucun ».
+3. **Serveur e-mail de test** : activer le mode développeur (Paramètres, tout en bas), puis Paramètres > Technique > Serveurs de courrier sortant > Nouveau. Hôte `mailpit`, port `1025`, chiffrement « Aucun ».
 4. **Clé Gemini** : créer sa clé sur https://aistudio.google.com/apikey. Dans n8n : Credentials > Create credential > « Google Gemini(PaLM) Api », coller la clé.
 5. **Workflows** : dans n8n, importer les 2 fichiers du dossier `workflows/`, choisir son credential dans chaque nœud « Gemini », puis cliquer sur **Publish**.
 6. **Relier Odoo à n8n** : dans Odoo, Matching IA > Configuration > Paramètres :
